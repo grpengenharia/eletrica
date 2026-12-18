@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1e4d78"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ficha de campo – Inspeção elétrica – GRP Engenharia</title>
+<style>
+:root{--bg:#f2f4f7;--card:#fff;--ink:#141a22;--mut:#5d6876;--line:#dbe1e8;--pri:#1e4d78;--priBg:#e3edf7;--ok:#0a7a42;--okBg:#e2f5ea;--bad:#b4232a;--badBg:#fdecec;--warn:#8a5a00;--warnBg:#fff3d6;--naBg:#eceff3}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,'Segoe UI',Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--pri);color:#fff;padding:10px 12px;display:flex;align-items:center;gap:8px}
+header b{font-size:17px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:#ffffff22;border:0;color:#fff;min-height:38px;padding:4px 12px;border-radius:99px;font-weight:600;font-size:15px}
+main{max-width:680px;margin:0 auto;padding:12px 12px 120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h1{font-size:20px;margin:4px 0 10px}h2{font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px;font-weight:600}
+input,select,textarea{width:100%;font:inherit;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:44px}
+textarea{min-height:70px;resize:vertical}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:44px;padding:8px 14px;font-weight:600}
+.btn-p{background:var(--pri);border-color:var(--pri);color:#fff}.btn-d{color:var(--bad);border-color:#efc6c8}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.note{color:var(--mut);font-size:13.5px}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.st button{padding:6px 2px;font-size:13.5px;min-height:40px}
+.st .on.ok{background:var(--okBg);border-color:var(--ok);color:var(--ok)}.st .on.at{background:var(--warnBg);border-color:#d9a400;color:var(--warn)}.st .on.nc{background:var(--badBg);border-color:var(--bad);color:var(--bad)}.st .on.na{background:var(--naBg);border-color:#9aa5b1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips button{min-height:34px;padding:4px 10px;font-size:13.5px;font-weight:500;border-radius:99px}.chips .on{background:var(--badBg);border-color:var(--bad);color:var(--bad);font-weight:600}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px}
+.ft{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fafbfc;position:relative}.ft img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#dde3ea}
+.ft input{border:0;border-top:1px solid var(--line);border-radius:0;font-size:13.5px;min-height:38px;padding:6px 8px}.ft .x{position:absolute;top:4px;right:4px;min-height:30px;width:30px;padding:0;border-radius:99px;background:#000a;color:#fff;border:0;font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;z-index:6}.bar button{flex:1;max-width:330px}
+.sec h2 .b{font-size:12px;border-radius:99px;padding:2px 8px;font-weight:700}.b.ok{background:var(--okBg);color:var(--ok)}.b.at{background:var(--warnBg);color:var(--warn)}.b.nc{background:var(--badBg);color:var(--bad)}.b.na{background:var(--naBg);color:var(--mut)}
+.mt{width:100%;border-collapse:collapse;font-size:14px}.mt td{padding:3px 2px;vertical-align:top}.mt input,.mt select{min-height:38px;padding:6px;font-size:14px}
+.tom{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;background:#fbfcfd}
+.pl{position:relative;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#fff;max-height:70vh}.pl .in{position:relative;display:inline-block;min-width:100%}.pl img{display:block;width:100%}.pl.z .in{width:250%}
+.mk{position:absolute;transform:translate(-50%,-50%);min-width:20px;height:20px;border-radius:99px;color:#fff;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff;box-shadow:0 1px 3px #0007;pointer-events:none}
+.tp{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tp button{min-height:36px;padding:4px 10px;font-size:13.5px;border-radius:99px}.tp .on{color:#fff}
+.vi{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#141a22;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}#toast.on{opacity:1}
+.dlg{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}.dlg .card{max-width:440px;width:100%}
+.nav{position:sticky;top:58px;z-index:4;background:var(--bg);padding:6px 0;display:flex;gap:6px;overflow-x:auto;margin:0 -12px 8px;padding-left:12px;padding-right:12px}.nav a{flex:0 0 auto;white-space:nowrap;font-size:13px;padding:5px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+</style></head><body>
+<header><b id="hT">Inspeção elétrica</b><button id="hB" style="display:none">‹ Vistorias</button></header>
+<main id="M"></main><datalist id="dlCom"></datalist><div id="bar"></div><div id="toast"></div><div id="dlg"></div>
+<script>
+/* GRP – ficha de campo de inspeção elétrica residencial. Funciona sem internet. Fotos ficam no celular (IndexedDB). */
+const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,10);const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dbr=s=>s?s.split('-').reverse().join('/'):'';const $=s=>document.querySelector(s);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function dlg(html){$('#dlg').innerHTML=`<div class="dlg"><div class="card">${html}</div></div>`}function fecha(){$('#dlg').innerHTML=''}
+function confirma(msg,ok,txt='Excluir'){dlg(`<p style="margin-top:0">${msg}</p><div class="row" style="justify-content:flex-end"><button onclick="fecha()">Cancelar</button><button class="btn-p" id="cY">${txt}</button></div>`);$('#cY').onclick=()=>{fecha();ok()}}
+
+/* seções padrão: o que fotografar e problemas comuns */
+const SECS=[
+ {k:'med',n:'Padrão de entrada / caixa do medidor',dica:'Foto geral do padrão, caixa aberta, medidor, disjuntor geral, ramal de entrada e aterramento do padrão.',p:['Caixa danificada / sem tampa','Lacre rompido','Sem aterramento no padrão','Ramal com emendas','Disjuntor geral inadequado','Altura / acesso inadequado','Oxidação / umidade','Poste ou pontalete danificado']},
+ {k:'qd',n:'Quadro geral (QDC)',dica:'Quadro fechado, aberto, disjuntores, barramentos, identificação dos circuitos, DR e DPS.',p:['Sem DR','Sem DPS','Circuitos sem identificação','Sem barramento de terra','Sem barramento de neutro','Disjuntor aquecido / derretido','Emendas dentro do quadro','Fiação exposta / sem tampa','Disjuntor subdimensionado ou superdimensionado','Mais de um fio por borne','Quadro de madeira / inadequado']},
+ {k:'at',n:'Aterramento',dica:'Haste, caixa de inspeção, condutor de terra e conexão.',p:['Haste não localizada','Sem caixa de inspeção','Condutor de terra ausente','Conexão oxidada / solta','Resistência acima de 10 Ω']},
+ {k:'tom',n:'Tomadas',dica:'Uma foto por tomada com problema; use a legenda para o cômodo. Medições abaixo.',p:['Padrão antigo (sem pino terra)','Sem aterramento','Polaridade invertida','Tomada solta / quebrada','Marcas de aquecimento / queimada','Uso de benjamim / T / extensão fixa','Tomada em área molhada sem proteção','Tomada 10 A em equipamento de 20 A']},
+ {k:'int',n:'Interruptores',dica:'Interruptores com defeito, aquecidos ou sem espelho.',p:['Espelho quebrado / ausente','Interruptor aquecendo','Mau contato','Fiação exposta','Instalado em local molhado']},
+ {k:'ilu',n:'Iluminação',dica:'Luminárias, pontos de luz, emendas aparentes.',p:['Emendas expostas','Luminária sem proteção','Fio pendurado / sem fixação','Lâmpada em local molhado sem proteção']},
+ {k:'chu',n:'Chuveiros',dica:'Chuveiro, conexão dos fios, disjuntor do circuito e bitola.',p:['Conexão por emenda / conector derretido','Sem aterramento','Disjuntor inadequado para a potência','Fio de bitola menor que a exigida','Sem DR no circuito','Resistência / chuveiro com fuga']},
+ {k:'fia',n:'Fiação e eletrodutos',dica:'Fios aparentes, eletrodutos, caixas de passagem, gambiarras.',p:['Fios expostos sem eletroduto','Isolação ressecada / derretida','Emendas sem isolamento adequado','Gambiarras / extensões permanentes','Cores de fios fora do padrão','Caixas de passagem sem tampa']},
+ {k:'out',n:'Outros / observações gerais',dica:'Qualquer outra coisa que precise constar no laudo.',p:[]}];
+const COM=['Sala','Sala de estar','Sala de jantar','Cozinha','Quarto 1','Quarto 2','Quarto 3','Suíte','Banheiro 1','Banheiro 2','Banheiro 3','Lavabo','Lavanderia','Área de serviço','Corredor','Escada','Garagem','Oficina','Depósito','Churrasqueira','Escritório','Terraço','Área externa','Copa'];
+const MKT={T:['Tomada','#1f6fd1'],I:['Interruptor','#7a4cc2'],C:['Chuveiro','#d97706'],Q:['Quadro','#0a7a42'],M:['Medidor','#0e7490'],P:['Problema','#b4232a']};
+const STS=[['ok','Conforme'],['at','Atenção'],['nc','Não conforme'],['na','Não se aplica']];
+const K='grp-eletrica-v1';let V=[];try{V=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){V=[]}
+let tSal=null;const salva=()=>{clearTimeout(tSal);tSal=setTimeout(salvaJa,400)};function salvaJa(){clearTimeout(tSal);try{localStorage.setItem(K,JSON.stringify(V))}catch(e){toast('⚠ Memória cheia: gere o PDF e apague vistorias antigas')}}
+addEventListener('pagehide',salvaJa);document.addEventListener('visibilitychange',()=>{if(document.hidden)salvaJa()});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function nova(){const v={id:uid(),criado:new Date().toISOString(),data:hoje(),cli:'',doc:'',tel:'',end:'',bairro:'',cidade:'Curitiba',tipo:'Casa',idade:'',resp:'',obs:'',
+  m:{fn:'',ff:'',fnB:'',ft:'',nt:'',rat:'',dg:'',bit:'',dr:'',dps:'',lig:'Monofásico'},tom:[],sec:SECS.map(s=>({id:uid(),k:s.k,n:s.n,st:'',p:[],obs:'',f:[]}))};V.unshift(v);salvaJa();location.hash='v/'+v.id}
+
+/* ---------- fotos (IndexedDB) ---------- */
+let DB;const abre=()=>new Promise((ok,er)=>{const r=indexedDB.open('grp-eletrica',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{keyPath:'id'});r.onsuccess=()=>{DB=r.result;ok()};r.onerror=()=>er(r.error)});
+const rq=q=>new Promise((ok,er)=>{q.onsuccess=()=>ok(q.result);q.onerror=()=>er(q.error)});
+const fGet=id=>rq(DB.transaction('f').objectStore('f').get(id)),fPut=v=>rq(DB.transaction('f','readwrite').objectStore('f').put(v)),fDel=id=>rq(DB.transaction('f','readwrite').objectStore('f').delete(id));
+async function img(file){try{return await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){return await new Promise((ok,er)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=er;im.src=URL.createObjectURL(file)})}}
+async function comprime(blob,max,q){const s=await img(blob),w=s.width||s.naturalWidth,hh=s.height||s.naturalHeight,k=Math.min(1,max/Math.max(w,hh)),W=Math.round(w*k),H=Math.round(hh*k),cv=document.createElement('canvas');cv.width=W;cv.height=H;
+  const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);g.drawImage(s,0,0,W,H);const b=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',q));return{b,W,H}}
+const URLS={};async function thumb(id){if(URLS[id])return URLS[id];const r=await fGet(id);if(!r)return'';return URLS[id]=URL.createObjectURL(r.b)}
+async function addFotos(lista,files){let n=0;for(const f of files){try{const {b,W,H}=await comprime(f,1600,.8),id=uid();await fPut({id,b,W,H});lista.push({id,leg:''});n++}catch(e){toast('Não consegui ler uma das fotos')}}salvaJa();return n}
+function fotosHTML(lista,pre){return`<div class="fotos">${lista.map((f,i)=>`<div class="ft"><img data-fid="${f.id}" alt=""><button class="x" data-fx="${pre}|${i}">✕</button><input data-fl="${pre}|${i}" value="${h(f.leg)}" list="dlCom" placeholder="Legenda / cômodo"></div>`).join('')}</div>
+  <div class="row" style="margin-top:8px"><button data-cam="${pre}">📷 Tirar foto</button><button data-gal="${pre}">🖼 Da galeria</button><span class="note">${lista.length} foto${lista.length===1?'':'s'}</span></div>`}
+async function pintaThumbs(){for(const im of document.querySelectorAll('img[data-fid]')){if(!im.src)im.src=await thumb(im.dataset.fid)}}
+
+/* ---------- telas ---------- */
+function rota(){const r=location.hash.slice(1);fecha();if(r.startsWith('v/')){const v=V.find(x=>x.id===r.slice(2));if(v)return tela(v)}lista()}
+addEventListener('hashchange',rota);
+function lista(){$('#hT').textContent='Inspeção elétrica – GRP';$('#hB').style.display='none';
+  $('#M').innerHTML=`<h1>Vistorias</h1><p class="note" style="margin-top:-6px">Tire as fotos e faça as medições em campo. No final, gere o PDF da vistoria para fazer o laudo. Tudo funciona sem internet.</p>
+   ${V.length?V.map(v=>{const nf=v.sec.reduce((s,x)=>s+x.f.length,0)+v.tom.reduce((s,t)=>s+(t.f||[]).length,0)+(v.chu||[]).reduce((s,t)=>s+(t.f||[]).length,0);return`<div class="vi"><a href="#v/${v.id}" style="flex:1;color:inherit;text-decoration:none"><b>${h(v.cli||'(sem nome)')}</b><div class="note">${h(dbr(v.data))} · ${h([v.end,v.bairro].filter(Boolean).join(', ')||'sem endereço')} · ${nf} foto${nf===1?'':'s'} · ${v.tom.length} tomada${v.tom.length===1?'':'s'} medida${v.tom.length===1?'':'s'}</div></a><button class="btn-d" data-del="${v.id}" style="min-height:38px;padding:4px 10px">🗑</button></div>`}).join(''):'<div class="card note">Nenhuma vistoria ainda.</div>'}`;
+  $('#bar').innerHTML=`<div class="bar"><button class="btn-p" id="bN">+ Nova vistoria</button></div>`;$('#bN').onclick=nova;
+  document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const v=V.find(x=>x.id===b.dataset.del);confirma(`Excluir a vistoria de <b>${h(v.cli||'(sem nome)')}</b> e todas as fotos dela? Gere o PDF antes, se ainda não mandou.`,async()=>{for(const s of v.sec)for(const f of s.f)await fDel(f.id).catch(()=>{});for(const t of v.tom.concat(v.chu||[]))for(const f of t.f||[])await fDel(f.id).catch(()=>{});if(v.pl&&v.pl.fid)await fDel(v.pl.fid).catch(()=>{});V=V.filter(x=>x!==v);salvaJa();lista()})})}
+function tela(v){v.tom.forEach(t=>{if(!t.id)t.id=uid()});(v.chu||[]).forEach(t=>{if(!t.id)t.id=uid()});$('#hT').textContent=v.cli||'Nova vistoria';$('#hB').style.display='';$('#hB').onclick=()=>{salvaJa();location.hash=''};
+  const inp=(k,t,ex='')=>`<div><label>${t}</label><input data-k="${k}" value="${h(k.split('.').reduce((a,x)=>a&&a[x],v)??'')}" ${ex}></div>`;
+  const nav=`<div class="nav"><a href="#" data-go="dg">Dados</a><a href="#" data-go="cm">Comentários</a><a href="#" data-go="pl">Planta</a><a href="#" data-go="mg">Medições</a><a href="#" data-go="tm">Tomadas</a><a href="#" data-go="ch">Chuveiros</a>${v.sec.map(s=>`<a href="#" data-go="s_${s.id}">${h(s.n.split(/[ /(]/)[0])}</a>`).join('')}</div>`;
+  const secH=v.sec.map((s,si)=>{const P=SECS.find(x=>x.k===s.k)||{p:[],dica:''},stb=(STS.find(x=>x[0]===s.st)||[])[1];return`<div class="card sec" id="s_${s.id}"><h2><span style="flex:1">${h(s.n)}</span>${stb?`<span class="b ${s.st}">${stb}</span>`:''}</h2><div class="note">${h(P.dica)}</div>
+    <div class="st">${STS.map(([k,n])=>`<button class="${k} ${s.st===k?'on':''}" data-st="${si}|${k}">${n}</button>`).join('')}</div>
+    ${P.p.length?`<div class="note" style="margin-top:6px">Problemas encontrados (toque para marcar):</div><div class="chips">${P.p.map(p=>`<button class="${s.p.includes(p)?'on':''}" data-pb="${si}|${h(p)}">${h(p)}</button>`).join('')}</div>`:''}
+    <label>Observações</label><textarea data-so="${si}" placeholder="O que viu, onde, quantidade…">${h(s.obs)}</textarea>
+    ${fotosHTML(s.f,'s'+si)}
+    <div class="row" style="margin-top:10px;justify-content:flex-end"><button data-dup="${si}" style="font-size:14px">+ Outro(a) ${h(s.n.split(/[ /(]/)[0].toLowerCase())}</button>${si>=SECS.length||v.sec.filter(x=>x.k===s.k).length>1?`<button class="btn-d" data-rs="${si}" style="font-size:14px">Excluir seção</button>`:''}</div></div>`}).join('');
+  const tomH=v.tom.map((t,ti)=>`<div class="tom"><div class="row" style="justify-content:space-between"><b>T${ti+1} · Tomada${t.loc?' · '+h(t.loc):''}</b><button class="btn-d" data-tx="${ti}" style="min-height:34px;padding:2px 10px">✕</button></div>
+     <div class="g2"><div><label>Cômodo / local</label><input data-t="${ti}|loc" value="${h(t.loc)}" list="dlCom" placeholder="ex.: Cozinha – bancada"></div><div><label>Tipo</label><select data-t="${ti}|tipo">${['TUG 10 A','TUG 20 A','TUE (uso específico)','Tomada 220 V'].map(o=>`<option ${t.tipo===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
+     <div class="g3"><div><label>F–N (V)</label><input data-t="${ti}|fn" value="${h(t.fn)}" inputmode="decimal"></div><div><label>F–T (V)</label><input data-t="${ti}|ft" value="${h(t.ft)}" inputmode="decimal"></div><div><label>N–T (V)</label><input data-t="${ti}|nt" value="${h(t.nt)}" inputmode="decimal"></div></div>
+     <div class="g3"><div><label>Polaridade</label><select data-t="${ti}|pol">${['','Correta','Invertida'].map(o=>`<option ${t.pol===o?'selected':''}>${o}</option>`).join('')}</select></div><div><label>Terra</label><select data-t="${ti}|ter">${['','Tem','Não tem','Pino sem ligação'].map(o=>`<option ${t.ter===o?'selected':''}>${o}</option>`).join('')}</select></div><div><label>Estado</label><select data-t="${ti}|est">${['','Bom','Solta','Aquecida/queimada','Quebrada'].map(o=>`<option ${t.est===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
+     <label>Observação</label><input data-t="${ti}|obs" value="${h(t.obs)}">${fotosHTML(t.f||[],'t'+ti)}</div>`).join('');
+  v.chu=v.chu||[];const chuH=v.chu.map((c,ci)=>`<div class="tom"><div class="row" style="justify-content:space-between"><b>C${ci+1} · Chuveiro${c.loc?' · '+h(c.loc):''}</b><button class="btn-d" data-cx="${ci}" style="min-height:34px;padding:2px 10px">✕</button></div>
+     <div class="g2"><div><label>Local</label><input data-c="${ci}|loc" value="${h(c.loc)}" list="dlCom"></div><div><label>Potência (W)</label><input data-c="${ci}|pot" value="${h(c.pot)}" inputmode="numeric" placeholder="ex.: 7500"></div></div>
+     <div class="g3"><div><label>Tensão (V)</label><input data-c="${ci}|ten" value="${h(c.ten)}" inputmode="decimal"></div><div><label>Disjuntor (A)</label><input data-c="${ci}|dj" value="${h(c.dj)}" inputmode="numeric"></div><div><label>Bitola (mm²)</label><input data-c="${ci}|bit" value="${h(c.bit)}" inputmode="decimal"></div></div>
+     <div class="g3"><div><label>Ligação</label><select data-c="${ci}|lig">${['','Conector próprio','Emenda com fita','Conector derretido','Fio direto'].map(o=>`<option ${c.lig===o?'selected':''}>${o}</option>`).join('')}</select></div><div><label>Terra</label><select data-c="${ci}|ter">${['','Ligado','Não ligado'].map(o=>`<option ${c.ter===o?'selected':''}>${o}</option>`).join('')}</select></div><div><label>DR</label><select data-c="${ci}|dr">${['','Tem','Não tem'].map(o=>`<option ${c.dr===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
+     <label>Observação</label><input data-c="${ci}|obs" value="${h(c.obs)}">${fotosHTML(c.f||[],'c'+ci)}</div>`).join('');
+  $('#M').innerHTML=`${nav}<div class="card" id="dg"><h2>Dados da vistoria</h2>
+     ${inp('cli','Cliente')}<div class="g2">${inp('doc','CPF / CNPJ','inputmode="numeric"')}${inp('tel','Telefone','inputmode="tel"')}</div>${inp('end','Endereço')}<div class="g2">${inp('bairro','Bairro')}${inp('cidade','Cidade')}</div>
+     <div class="g2"><div><label>Data</label><input type="date" data-k="data" value="${h(v.data)}"></div><div><label>Tipo de imóvel</label><select data-k="tipo">${['Casa','Sobrado','Apartamento','Comercial','Outro'].map(o=>`<option ${v.tipo===o?'selected':''}>${o}</option>`).join('')}</select></div></div>
+     <div class="g2">${inp('idade','Idade aprox. da instalação')}${inp('resp','Quem acompanhou')}</div><label>Motivo da vistoria / pedido do cliente</label><textarea data-k="obs">${h(v.obs)}</textarea></div>
+   <div class="card" id="cm"><h2>📝 Comentários</h2><div class="note">Anote tudo o que for vendo durante a vistoria (dá para ditar pelo microfone do teclado). Vai inteiro para o PDF.</div><textarea data-k="com" style="min-height:160px" placeholder="Ex.: sótão com fiação antiga em roldanas; cliente relata que o disjuntor do chuveiro desarma…">${h(v.com||'')}</textarea></div>
+   <div class="card" id="pl"><h2>🗺 Planta / croqui</h2>${v.pl&&v.pl.fid?`<div class="note">Escolha o tipo e toque na planta para marcar. Toque numa marca para apagar. Tomada e chuveiro marcados já criam a linha de medição com o mesmo número.</div>
+     <div class="tp">${Object.entries(MKT).map(([k,[n,c]])=>`<button data-mt="${k}" class="${mkTipo===k?'on':''}" style="border-color:${c};${mkTipo===k?'background:'+c:'color:'+c}">${n}</button>`).join('')}<button id="plZ">${plZoom?'🔍 Reduzir':'🔍 Ampliar'}</button></div>
+     <div class="pl ${plZoom?'z':''}"><div class="in" id="plIn"><img id="plImg" data-fid="${v.pl.fid}" alt="planta">${v.pl.mk.map((m,i)=>`<span class="mk" style="left:${m.x*100}%;top:${m.y*100}%;background:${MKT[m.t][1]}">${h(mkRot(v,m))}</span>`).join('')}</div></div>
+     <div class="row" style="margin-top:8px"><button id="plTroca" style="font-size:14px">Trocar a planta</button><span class="note">${v.pl.mk.length} marca${v.pl.mk.length===1?'':'s'}</span></div>`:`<div class="note">Carregue a imagem da planta (print do projeto ou foto do croqui) para marcar onde estão as tomadas, chuveiros, quadro e problemas.</div><button id="plCar" class="btn-p" style="margin-top:8px;width:100%">Carregar planta</button>`}</div>
+   <div class="card" id="mg"><h2>Medições gerais</h2>
+     <div class="g2"><div><label>Tipo de ligação</label><select data-k="m.lig">${['Monofásico','Bifásico','Trifásico'].map(o=>`<option ${v.m.lig===o?'selected':''}>${o}</option>`).join('')}</select></div>${inp('m.dg','Disjuntor geral (A)','inputmode="numeric"')}</div>
+     <div class="g3">${inp('m.fn','F–N no padrão (V)','inputmode="decimal"')}${inp('m.ff','F–F no padrão (V)','inputmode="decimal"')}${inp('m.fnB','F–N no quadro (V)','inputmode="decimal"')}</div>
+     <div class="g3">${inp('m.ft','F–T no quadro (V)','inputmode="decimal"')}${inp('m.nt','N–T no quadro (V)','inputmode="decimal"')}${inp('m.rat','Aterramento (Ω)','inputmode="decimal"')}</div>
+     <div class="g3">${inp('m.bit','Bitola entrada (mm²)','inputmode="decimal"')}<div><label>DR</label><select data-k="m.dr">${['','Tem, testado OK','Tem, não desarmou','Não tem'].map(o=>`<option ${v.m.dr===o?'selected':''}>${o}</option>`).join('')}</select></div><div><label>DPS</label><select data-k="m.dps">${['','Tem','Não tem'].map(o=>`<option ${v.m.dps===o?'selected':''}>${o}</option>`).join('')}</select></div></div></div>
+   <div class="card" id="tm"><h2>Medições das tomadas <span class="note" style="font-weight:500">${v.tom.length}</span></h2><div class="note">Uma linha por tomada medida. Com o multímetro: fase–neutro, fase–terra e neutro–terra.</div>${tomH}
+     <div class="note" style="margin-top:12px;font-weight:600">+ Adicionar tomada em:</div><div class="chips">${COM.map(c=>`<button data-tc="${h(c)}" style="border-color:var(--pri);color:var(--pri)">${h(c)}</button>`).join('')}<button data-tc="" style="border-color:var(--pri);color:var(--pri)">Outro local</button></div></div>
+   <div class="card" id="ch"><h2>Medições dos chuveiros <span class="note" style="font-weight:500">${(v.chu||[]).length}</span></h2><div class="note">Um por chuveiro: potência na etiqueta, disjuntor do circuito, bitola do fio e como está ligado.</div>${chuH}
+     <div class="note" style="margin-top:12px;font-weight:600">+ Adicionar chuveiro em:</div><div class="chips">${['Banheiro 1','Banheiro 2','Banheiro 3','Suíte','Lavabo','Área externa'].map(c=>`<button data-cc="${h(c)}" style="border-color:var(--pri);color:var(--pri)">${h(c)}</button>`).join('')}<button data-cc="" style="border-color:var(--pri);color:var(--pri)">Outro local</button></div></div>
+   ${secH}
+   <div class="card"><button id="sAdd" style="width:100%">+ Adicionar outra seção (ex.: Quadro da edícula)</button></div>`;
+  $('#bar').innerHTML=`<div class="bar"><button class="btn-p" id="bPdf">📤 Gerar PDF da vistoria</button></div>`;
+  pintaThumbs();liga(v)}
+let mkTipo='T',plZoom=false;
+function mkRot(v,m){if(m.t==='T'){const i=v.tom.findIndex(t=>t.id===m.ref);return'T'+(i+1)}if(m.t==='C'){const i=(v.chu||[]).findIndex(t=>t.id===m.ref);return'C'+(i+1)}const L=v.pl.mk.filter(x=>x.t===m.t);return m.t+(L.length>1?L.indexOf(m)+1:'')}
+let camAlvo=null;const fi=document.createElement('input');fi.type='file';fi.accept='image/*';fi.style.display='none';document.body.appendChild(fi);
+function alvo(v,pre){const i=+pre.slice(1);if(pre[0]==='s')return v.sec[i].f;if(pre[0]==='c')return(v.chu[i].f=v.chu[i].f||[]);return(v.tom[i].f=v.tom[i].f||[])}
+function liga(v){const M=$('#M'),y=()=>scrollY,re=()=>{const s=y();tela(v);scrollTo(0,s)};
+  M.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=document.getElementById(a.dataset.go);if(el)scrollTo({top:el.offsetTop-100,behavior:'smooth'})});
+  M.oninput=e=>{const t=e.target;if(t.dataset.k){const ks=t.dataset.k.split('.');let o=v;while(ks.length>1)o=o[ks.shift()];o[ks[0]]=t.value;if(t.dataset.k==='cli')$('#hT').textContent=t.value||'Nova vistoria';salva()}
+    else if(t.dataset.so){v.sec[+t.dataset.so].obs=t.value;salva()}else if(t.dataset.t){const[i,c]=t.dataset.t.split('|');v.tom[+i][c]=t.value;salva()}else if(t.dataset.c){const[i,c]=t.dataset.c.split('|');v.chu[+i][c]=t.value;salva()}
+    else if(t.dataset.fl){const[p,i]=t.dataset.fl.split('|');alvo(v,p)[+i].leg=t.value;salva()}};
+  M.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const[i,k]=b.dataset.st.split('|'),s=v.sec[+i];s.st=s.st===k?'':k;salvaJa();re()});
+  M.querySelectorAll('[data-pb]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pb.split('|')[0],p=b.dataset.pb.slice(b.dataset.pb.indexOf('|')+1),s=v.sec[i];s.p=s.p.includes(p)?s.p.filter(x=>x!==p):[...s.p,p];if(s.p.length&&!s.st)s.st='nc';salvaJa();b.classList.toggle('on');if(s.p.length&&!M.querySelector(`[data-st="${i}|nc"]`).classList.contains('on')&&s.st==='nc')re()});
+  M.querySelectorAll('[data-cam],[data-gal]').forEach(b=>b.onclick=()=>{camAlvo=b.dataset.cam||b.dataset.gal;if(b.dataset.cam){fi.setAttribute('capture','environment');fi.multiple=false}else{fi.removeAttribute('capture');fi.multiple=true}fi.value='';
+    fi.onchange=async()=>{const fs=[...fi.files];if(!fs.length)return;toast('Salvando foto…');const n=await addFotos(alvo(v,camAlvo),fs);toast(n+' foto'+(n===1?'':'s')+' salva'+(n===1?'':'s'));re()};fi.click()});
+  M.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>confirma('Apagar esta foto?',async()=>{const[p,i]=b.dataset.fx.split('|'),L=alvo(v,p),f=L.splice(+i,1)[0];await fDel(f.id).catch(()=>{});salvaJa();re()},'Apagar'));
+  M.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{const s=v.sec[+b.dataset.dup];dlg(`<h2>Nova seção</h2><label>Nome</label><input id="nN" value="${h(s.n.split(/ \/ | \(/)[0])} – "><div class="row" style="justify-content:flex-end;margin-top:12px"><button onclick="fecha()">Cancelar</button><button class="btn-p" id="nY">Adicionar</button></div>`);
+    $('#nN').focus();$('#nY').onclick=()=>{const n=$('#nN').value.trim()||s.n;const ix=v.sec.lastIndexOf(v.sec.filter(x=>x.k===s.k).slice(-1)[0]);const ns={id:uid(),k:s.k,n,st:'',p:[],obs:'',f:[]};v.sec.splice(ix+1,0,ns);salvaJa();fecha();tela(v);const el=document.getElementById('s_'+ns.id);if(el)scrollTo(0,el.offsetTop-100)}});
+  M.querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{const s=v.sec[+b.dataset.rs];confirma(`Excluir a seção <b>${h(s.n)}</b> e as ${s.f.length} fotos dela?`,async()=>{for(const f of s.f)await fDel(f.id).catch(()=>{});v.sec.splice(+b.dataset.rs,1);salvaJa();re()})});
+  M.querySelectorAll('[data-tx]').forEach(b=>b.onclick=()=>confirma(`Excluir a tomada ${+b.dataset.tx+1}?`,async()=>{const t=v.tom.splice(+b.dataset.tx,1)[0];if(v.pl)v.pl.mk=v.pl.mk.filter(m=>!(m.t==='T'&&m.ref===t.id));for(const f of t.f||[])await fDel(f.id).catch(()=>{});salvaJa();re()}));
+  M.querySelectorAll('[data-tc]').forEach(b=>b.onclick=()=>{const ult=v.tom[v.tom.length-1]||{},loc=b.dataset.tc,n=v.tom.filter(t=>(t.loc||'').startsWith(loc)&&loc).length;v.tom.push({id:uid(),loc:loc?(n?loc+' – tomada '+(n+1):loc):'',tipo:ult.tipo||'TUG 10 A',fn:'',ft:'',nt:'',pol:'',ter:'',est:'',obs:'',f:[]});salvaJa();re();const ts=M.querySelectorAll('.tom');const el=ts[ts.length-1];if(el){scrollTo(0,el.getBoundingClientRect().top+scrollY-110);if(!loc)el.querySelector('input').focus()}});
+  M.querySelectorAll('[data-cc]').forEach(b=>b.onclick=()=>{v.chu.push({id:uid(),loc:b.dataset.cc,pot:'',ten:'',dj:'',bit:'',lig:'',ter:'',dr:'',obs:'',f:[]});salvaJa();re();const ts=$('#ch').querySelectorAll('.tom'),el=ts[ts.length-1];if(el)scrollTo(0,el.getBoundingClientRect().top+scrollY-110)});
+  M.querySelectorAll('[data-cx]').forEach(b=>b.onclick=()=>confirma(`Excluir o chuveiro ${+b.dataset.cx+1}?`,async()=>{const c=v.chu.splice(+b.dataset.cx,1)[0];if(v.pl)v.pl.mk=v.pl.mk.filter(m=>!(m.t==='C'&&m.ref===c.id));for(const f of c.f||[])await fDel(f.id).catch(()=>{});salvaJa();re()}));
+  const pick=(cb)=>{fi.removeAttribute('capture');fi.multiple=false;fi.value='';fi.onchange=async()=>{const f=fi.files[0];if(!f)return;const {b,W,H}=await comprime(f,2400,.85),id=uid();await fPut({id,b,W,H});cb(id)};fi.click()};
+  const pc=$('#plCar');if(pc)pc.onclick=()=>pick(id=>{v.pl={fid:id,mk:[]};salvaJa();re()});
+  const pt=$('#plTroca');if(pt)pt.onclick=()=>confirma('Trocar a imagem da planta? As marcas ficam nas mesmas posições.',()=>pick(async id=>{await fDel(v.pl.fid).catch(()=>{});v.pl.fid=id;salvaJa();re()}),'Trocar');
+  M.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{mkTipo=b.dataset.mt;re()});const pz=$('#plZ');if(pz)pz.onclick=()=>{plZoom=!plZoom;re()};
+  const pin=$('#plIn');if(pin)pin.onclick=e=>{const R=pin.getBoundingClientRect(),x=(e.clientX-R.left)/R.width,y=(e.clientY-R.top)/R.height;
+    const near=v.pl.mk.findIndex(m=>Math.hypot((m.x-x)*R.width,(m.y-y)*R.height)<16);
+    if(near>=0){const m=v.pl.mk[near];return confirma(`Apagar a marca <b>${h(mkRot(v,m))}</b> (${MKT[m.t][0]})?${m.t==='T'||m.t==='C'?' A linha de medição continua.':''}`,()=>{v.pl.mk.splice(near,1);salvaJa();re()},'Apagar')}
+    const m={t:mkTipo,x,y};if(mkTipo==='T'){const t={id:uid(),loc:'',tipo:(v.tom[v.tom.length-1]||{}).tipo||'TUG 10 A',fn:'',ft:'',nt:'',pol:'',ter:'',est:'',obs:'',f:[]};v.tom.push(t);m.ref=t.id;toast('Tomada T'+v.tom.length+' criada nas medições')}
+    if(mkTipo==='C'){v.chu=v.chu||[];const c={id:uid(),loc:'',pot:'',ten:'',dj:'',bit:'',lig:'',ter:'',dr:'',obs:'',f:[]};v.chu.push(c);m.ref=c.id;toast('Chuveiro C'+v.chu.length+' criado nas medições')}
+    v.pl.mk.push(m);salvaJa();const sx=$('.pl').scrollLeft,sy=scrollY;tela(v);scrollTo(0,sy);const p2=$('.pl');if(p2)p2.scrollLeft=sx};
+  $('#sAdd').onclick=()=>{dlg(`<h2>Nova seção</h2><label>Nome</label><input id="nN" placeholder="ex.: Quadro da edícula"><div class="row" style="justify-content:flex-end;margin-top:12px"><button onclick="fecha()">Cancelar</button><button class="btn-p" id="nY">Adicionar</button></div>`);$('#nY').onclick=()=>{const n=$('#nN').value.trim();if(!n)return;v.sec.push({id:uid(),k:'out',n,st:'',p:[],obs:'',f:[]});salvaJa();fecha();tela(v);scrollTo(0,document.body.scrollHeight)}};
+  $('#bPdf').onclick=()=>geraPDF(v)}
+
+/* ---------- PDF (sem internet, feito no próprio celular) ---------- */
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const CP={'€':128,'‚':130,'„':132,'…':133,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153};
+function larg(s,sz,b){let w=0;for(const c of String(s)){const base=c.normalize('NFD')[0],k=base.charCodeAt(0);w+=(k>=32&&k<=126?HW[k-32]:556)*(b?1.06:1)}return w*sz/1000}
+function quebra(s,sz,max,b){const out=[];for(const par of String(s||'').split('\n')){let ln='';for(const w of par.split(/\s+/)){const t=ln?ln+' '+w:w;if(larg(t,sz,b)>max&&ln){out.push(ln);ln=w}else ln=t}out.push(ln)}return out}
+function pstr(s){let o='';for(const c of String(s)){let k=c.charCodeAt(0);if(CP[c])k=CP[c];else if(c==='Ω'){o+='ohm';continue}else if(k>255){o+='?';continue}const ch=String.fromCharCode(k);o+=(ch==='('||ch===')'||ch==='\\')?'\\'+ch:ch}return'('+o+')'}
+async function geraPDF(v){salvaJa();v.chu=v.chu||[];const tot=v.sec.reduce((s,x)=>s+x.f.length,0)+v.tom.reduce((s,t)=>s+(t.f||[]).length,0)+v.chu.reduce((s,t)=>s+(t.f||[]).length,0);
+  dlg(`<h2>Gerando o PDF…</h2><p class="note" id="pP">Preparando ${tot} foto${tot===1?'':'s'}</p>`);
+  try{const W=595,H=842,MX=40,CW=W-2*MX,pages=[],imgs=[];let c='',y=0;const STN=Object.fromEntries(STS);
+    const novaPag=()=>{if(c)pages.push(c);c='';y=H-40;c+=`0.118 0.302 0.471 rg 0 ${H-8} ${W} 8 re f 0 0 0 rg\n`;c+=`BT /F1 8 Tf 0.4 0.4 0.4 rg ${MX} 20 Td ${pstr('Ficha de campo – inspeção elétrica · '+(v.cli||'')+' · '+dbr(v.data)+' · GRP Engenharia e Serviços')} Tj ET 0 0 0 rg\n`};
+    const txt=(s,sz=10,b=false,cor='0 0 0',x=MX,max=CW)=>{for(const ln of quebra(s,sz,max,b)){if(y<60)novaPag();c+=`BT ${cor} rg /${b?'F2':'F1'} ${sz} Tf ${x} ${y} Td ${pstr(ln)} Tj ET\n`;y-=sz*1.35}};
+    const tit=s=>{if(y<120)novaPag();y-=6;c+=`0.89 0.93 0.97 rg ${MX-6} ${y-6} ${CW+12} 22 re f\n`;c+=`BT 0.118 0.302 0.471 rg /F2 12.5 Tf ${MX} ${y+1} Td ${pstr(s)} Tj ET 0 0 0 rg\n`;y-=28};
+    const kv=(k,val)=>{if(!val)return;txt(k+': '+val,10)};
+    novaPag();c+=`BT 0.118 0.302 0.471 rg /F2 17 Tf ${MX} ${y-6} Td ${pstr('Ficha de campo – Inspeção elétrica residencial')} Tj ET 0 0 0 rg\n`;y-=30;
+    txt('Dados coletados em campo para elaboração do laudo técnico. Fotos com legenda, medições e problemas marcados por seção.',9.5,false,'0.35 0.35 0.35');y-=6;
+    tit('Dados da vistoria');kv('Cliente',v.cli);kv('CPF/CNPJ',v.doc);kv('Telefone',v.tel);kv('Endereço',[v.end,v.bairro,v.cidade].filter(Boolean).join(' – '));kv('Data da vistoria',dbr(v.data));kv('Tipo de imóvel',v.tipo);kv('Idade aprox. da instalação',v.idade);kv('Acompanhou',v.resp);kv('Motivo / pedido do cliente',v.obs);
+    if((v.com||'').trim()){tit('Comentários do engenheiro em campo');txt(v.com,10)}
+    const m=v.m;tit('Medições gerais');kv('Tipo de ligação',m.lig);kv('Disjuntor geral',m.dg&&m.dg+' A');kv('Tensão F–N no padrão',m.fn&&m.fn+' V');kv('Tensão F–F no padrão',m.ff&&m.ff+' V');kv('Tensão F–N no quadro',m.fnB&&m.fnB+' V');kv('Tensão F–T no quadro',m.ft&&m.ft+' V');kv('Tensão N–T no quadro',m.nt&&m.nt+' V');kv('Resistência de aterramento',m.rat&&m.rat+' Ω');kv('Bitola do ramal de entrada',m.bit&&m.bit+' mm²');kv('DR',m.dr);kv('DPS',m.dps);
+    tit('Resumo por seção');for(const s of v.sec)txt(`${s.n}: ${STN[s.st]||'não avaliado'}${s.p.length?' – '+s.p.length+' problema(s)':''} – ${s.f.length} foto(s)`,10);
+    const fotos=async(L,rot)=>{const cols=2,gap=12,cw=(CW-gap)/cols;let col=0,rowH=0,y0=0;for(const f of L){const r=await fGet(f.id);if(!r)continue;const cpx=await comprime(r.b,1280,.7),bytes=new Uint8Array(await cpx.b.arrayBuffer());imgs.push({bytes,W:cpx.W,H:cpx.H});const nm='Im'+imgs.length;$('#pP').textContent=`Foto ${imgs.length} de ${tot}`;
+        let iw=cw,ih=cw*cpx.H/cpx.W;if(ih>250){ih=250;iw=ih*cpx.W/cpx.H}const leg=(rot?rot+' – ':'')+(f.leg||'sem legenda'),ll=quebra(leg,8.5,cw);
+        if(col===0){rowH=0;if(y-(ih+14+ll.length*11)<50)novaPag();y0=y}const x=MX+col*(cw+gap)+(cw-iw)/2;
+        c+=`q ${iw.toFixed(2)} 0 0 ${ih.toFixed(2)} ${x.toFixed(2)} ${(y0-ih).toFixed(2)} cm /${nm} Do Q\n`;let yy=y0-ih-11;for(const l of ll){c+=`BT 0.2 0.2 0.2 rg /F1 8.5 Tf ${MX+col*(cw+gap)} ${yy} Td ${pstr(l)} Tj ET\n`;yy-=10.5}
+        rowH=Math.max(rowH,ih+14+ll.length*10.5);col++;if(col===cols){col=0;y=y0-rowH-8}}if(col)y=y0-rowH-8};
+    if(v.pl&&v.pl.fid){const r0=await fGet(v.pl.fid);if(r0){const src=await img(r0.b),w=src.width||src.naturalWidth,hh=src.height||src.naturalHeight,k=Math.min(1,2000/Math.max(w,hh)),Wc=Math.round(w*k),Hc=Math.round(hh*k),cv=document.createElement('canvas');cv.width=Wc;cv.height=Hc;const g=cv.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,Wc,Hc);g.drawImage(src,0,0,Wc,Hc);
+      const R=Math.max(11,Math.round(Wc/90));g.font=`bold ${Math.round(R*0.95)}px Arial`;g.textAlign='center';g.textBaseline='middle';for(const m of v.pl.mk){const X=m.x*Wc,Y=m.y*Hc,t=mkRot(v,m),rw=Math.max(R,g.measureText(t).width/2+5);g.fillStyle=MKT[m.t][1];g.strokeStyle='#fff';g.lineWidth=3;g.beginPath();g.roundRect?g.roundRect(X-rw,Y-R,rw*2,R*2,R):g.rect(X-rw,Y-R,rw*2,R*2);g.fill();g.stroke();g.fillStyle='#fff';g.fillText(t,X,Y+1)}
+      const bb=await new Promise(ok=>cv.toBlob(ok,'image/jpeg',.85)),bytes=new Uint8Array(await bb.arrayBuffer());imgs.push({bytes,W:Wc,H:Hc});const nm='Im'+imgs.length;tit('Planta com as marcações');let iw=CW,ih=CW*Hc/Wc;if(ih>520){ih=520;iw=ih*Wc/Hc}if(y-ih<60){novaPag();y-=0}c+=`q ${iw.toFixed(2)} 0 0 ${ih.toFixed(2)} ${(MX+(CW-iw)/2).toFixed(2)} ${(y-ih).toFixed(2)} cm /${nm} Do Q\n`;y-=ih+14;
+      txt('Legenda: '+Object.entries(MKT).filter(([k])=>v.pl.mk.some(m=>m.t===k)).map(([k,[n]])=>k+' = '+n).join(' · ')+'. Os números T e C são os mesmos das tabelas de medição.',9,false,'0.3 0.3 0.3')}}
+    if(v.tom.length){tit('Medições das tomadas');const cx=[MX,MX+22,MX+150,MX+225,MX+262,MX+299,MX+336,MX+392,MX+448],hd=['Nº','Local','Tipo','F–N','F–T','N–T','Polaridade','Terra','Estado'];
+      const linha=(arr,b)=>{if(y<70)novaPag();arr.forEach((t,i)=>{c+=`BT /${b?'F2':'F1'} 8.5 Tf ${cx[i]} ${y} Td ${pstr(String(t||'–').slice(0,i===1?28:22))} Tj ET\n`});y-=13};linha(hd,1);
+      v.tom.forEach((t,i)=>{linha(['T'+(i+1),t.loc,t.tipo,t.fn&&t.fn+' V',t.ft&&t.ft+' V',t.nt&&t.nt+' V',t.pol,t.ter,t.est]);if(t.obs)txt('   Obs. tomada '+(i+1)+': '+t.obs,8.5,false,'0.3 0.3 0.3')});
+      for(let i=0;i<v.tom.length;i++){const t=v.tom[i];if((t.f||[]).length){y-=4;await fotos(t.f,'T'+(i+1)+' tomada'+(t.loc?' ('+t.loc+')':''))}}}
+    if(v.chu.length){tit('Medições dos chuveiros');const cx=[MX,MX+22,MX+130,MX+185,MX+230,MX+275,MX+325,MX+425,MX+480],hd=['Nº','Local','Potência','Tensão','Disj.','Bitola','Ligação','Terra','DR'];
+      const linha=(arr,b)=>{if(y<70)novaPag();arr.forEach((t,i)=>{c+=`BT /${b?'F2':'F1'} 8.5 Tf ${cx[i]} ${y} Td ${pstr(String(t||'–').slice(0,i===1?22:20))} Tj ET\n`});y-=13};linha(hd,1);
+      v.chu.forEach((t,i)=>{linha(['C'+(i+1),t.loc,t.pot&&t.pot+' W',t.ten&&t.ten+' V',t.dj&&t.dj+' A',t.bit&&t.bit+' mm²',t.lig,t.ter,t.dr]);if(t.obs)txt('   Obs. chuveiro '+(i+1)+': '+t.obs,8.5,false,'0.3 0.3 0.3')});
+      for(let i=0;i<v.chu.length;i++){const t=v.chu[i];if((t.f||[]).length){y-=4;await fotos(t.f,'C'+(i+1)+' chuveiro'+(t.loc?' ('+t.loc+')':''))}}}
+    for(const s of v.sec){if(!s.st&&!s.p.length&&!s.obs&&!s.f.length)continue;tit(s.n);txt('Situação: '+(STN[s.st]||'não avaliado'),10,true);if(s.p.length){txt('Problemas encontrados:',10,true);for(const p of s.p)txt('• '+p,10,false,'0 0 0',MX+10,CW-10)}if(s.obs)txt('Observações: '+s.obs,10);y-=4;await fotos(s.f,'')}
+    pages.push(c);
+    /* monta o arquivo */
+    const enc=new TextEncoder(),parts=[],offs=[];let pos=0;const bin=s=>{const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i)&255;return u};
+    const put=u=>{parts.push(u);pos+=u.length};const obj=(n,body)=>{offs[n]=pos;put(bin(n+' 0 obj\n'));if(body instanceof Uint8Array)put(body);else put(bin(body));put(bin('\nendobj\n'))};
+    put(bin('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n'));const nI=imgs.length,nP=pages.length,iBase=5,pBase=iBase+nI;
+    const xo=imgs.map((_,i)=>`/Im${i+1} ${iBase+i} 0 R`).join(' ');
+    obj(1,'<< /Type /Catalog /Pages 2 0 R >>');obj(2,`<< /Type /Pages /Count ${nP} /Kids [${pages.map((_,i)=>(pBase+i*2)+' 0 R').join(' ')}] >>`);
+    obj(3,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>');obj(4,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
+    imgs.forEach((im,i)=>{const hd=bin(`<< /Type /XObject /Subtype /Image /Width ${im.W} /Height ${im.H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${im.bytes.length} >>\nstream\n`),u=new Uint8Array(hd.length+im.bytes.length+10);u.set(hd);u.set(im.bytes,hd.length);u.set(bin('\nendstream'),hd.length+im.bytes.length);obj(iBase+i,u)});
+    pages.forEach((pc,i)=>{const s=bin(pc);obj(pBase+i*2,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << ${xo} >> >> /Contents ${pBase+i*2+1} 0 R >>`);
+      const hd=bin(`<< /Length ${s.length} >>\nstream\n`),u=new Uint8Array(hd.length+s.length+10);u.set(hd);u.set(s,hd.length);u.set(bin('\nendstream'),hd.length+s.length);obj(pBase+i*2+1,u)});
+    const nObj=pBase+nP*2,xr=pos;let x='xref\n0 '+nObj+'\n0000000000 65535 f \n';for(let i=1;i<nObj;i++)x+=String(offs[i]).padStart(10,'0')+' 00000 n \n';put(bin(x+`trailer\n<< /Size ${nObj} /Root 1 0 R >>\nstartxref\n${xr}\n%%EOF\n`));
+    const blob=new Blob(parts,{type:'application/pdf'}),nome=`Vistoria-eletrica-${(v.cli||'cliente').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'')}-${v.data}.pdf`,file=new File([blob],nome,{type:'application/pdf'}),mb=(blob.size/1048576).toFixed(1).replace('.',',');
+    window.__ultPDF=blob;
+    dlg(`<h2>PDF pronto ✓</h2><p>${h(nome)}<br><span class="note">${nP} página${nP===1?'':'s'} · ${nI} foto${nI===1?'':'s'} · ${mb} MB</span></p><p class="note">Use Compartilhar para mandar o PDF (WhatsApp, e-mail, Drive…) ou Baixar para salvar no celular.</p>
+      <div class="row" style="justify-content:flex-end">${navigator.canShare&&navigator.canShare({files:[file]})?'<button class="btn-p" id="pS">Compartilhar</button>':''}<button id="pB">Baixar</button><button onclick="fecha()">Fechar</button></div>`);
+    const pS=$('#pS');if(pS)pS.onclick=()=>navigator.share({files:[file],title:nome}).catch(()=>{});
+    $('#pB').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.appendChild(a);a.click();a.remove()}}
+  catch(e){console.error(e);dlg(`<h2>Não consegui gerar o PDF</h2><p class="note">${h(e.message||e)}</p><button onclick="fecha()">Fechar</button>`)}}
+
+$('#dlCom').innerHTML=COM.map(c=>`<option value="${c}">`).join('');
+(()=>{const m=/^#nova=(.*)$/.exec(location.hash);if(!m)return;try{const o=JSON.parse(decodeURIComponent(m[1]));const v={id:uid(),criado:new Date().toISOString(),data:hoje(),cli:'',doc:'',tel:'',end:'',bairro:'',cidade:'Curitiba',tipo:'Casa',idade:'',resp:'',obs:'',m:{fn:'',ff:'',fnB:'',ft:'',nt:'',rat:'',dg:'',bit:'',dr:'',dps:'',lig:'Monofásico'},tom:[],sec:SECS.map(s=>({id:uid(),k:s.k,n:s.n,st:'',p:[],obs:'',f:[]}))};Object.assign(v,o);if(!V.some(x=>x.end===v.end&&x.cli===v.cli&&x.data===v.data)){V.unshift(v);salvaJa();history.replaceState(null,'','#v/'+v.id)}else history.replaceState(null,'','#')}catch(e){history.replaceState(null,'','#')}})();
+abre().then(rota).catch(()=>{toast('O celular bloqueou o armazenamento de fotos');rota()});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
